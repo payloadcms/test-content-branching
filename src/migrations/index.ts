@@ -1,9 +1,9 @@
-import * as migration_20261027_162040_enable_branching from './20261027_162040_enable_branching'
+import * as migration_20261204_142326_row_ids from './20261204_142326_row_ids';
 
 export const migrations = [
   {
-    up: migration_20261027_162040_enable_branching.up,
-    down: migration_20261027_162040_enable_branching.down,
-    name: '20261027_162040_enable_branching',
+    up: migration_20261204_142326_row_ids.up,
+    down: migration_20261204_142326_row_ids.down,
+    name: '20261204_142326_row_ids'
   },
-]
+];
