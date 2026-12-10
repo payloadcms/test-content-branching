@@ -214,7 +214,6 @@ export interface Config {
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
-    search: Search;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-branches': PayloadBranch;
@@ -240,7 +239,6 @@ export interface Config {
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
-    search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-branches': PayloadBranchesSelect<false> | PayloadBranchesSelect<true>;
@@ -981,39 +979,6 @@ export interface FormSubmission {
   createdAt: string;
 }
 /**
- * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "search".
- */
-export interface Search {
-  id: number;
-  title?: string | null;
-  priority?: number | null;
-  doc: {
-    relationTo: 'posts';
-    value: number | Post;
-  };
-  slug?: string | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    image?: (number | null) | Media;
-  };
-  categories?:
-    | {
-        relationTo?: string | null;
-        categoryID?: string | null;
-        title?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  _branch: string;
-  _branchDocID?: (number | null) | Search;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1205,10 +1170,6 @@ export interface PayloadBranchChange {
     | ({
         relationTo: 'form-submissions';
         value: number | FormSubmission;
-      } | null)
-    | ({
-        relationTo: 'search';
-        value: number | Search;
       } | null);
   operation: 'create' | 'update' | 'delete';
   baseUpdatedAt?: string | null;
@@ -1346,10 +1307,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'form-submissions';
         value: number | FormSubmission;
-      } | null)
-    | ({
-        relationTo: 'search';
-        value: number | Search;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1971,35 +1928,6 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "search_select".
- */
-export interface SearchSelect<T extends boolean = true> {
-  title?: T;
-  priority?: T;
-  doc?: T;
-  slug?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  categories?:
-    | T
-    | {
-        relationTo?: T;
-        categoryID?: T;
-        title?: T;
-        id?: T;
-      };
-  _branch?: T;
-  _branchDocID?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -2359,16 +2287,7 @@ export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
     relatedCollection:
-      | 'folders'
-      | 'pages'
-      | 'posts'
-      | 'media'
-      | 'categories'
-      | 'users'
-      | 'redirects'
-      | 'forms'
-      | 'form-submissions'
-      | 'search';
+      'folders' | 'pages' | 'posts' | 'media' | 'categories' | 'users' | 'redirects' | 'forms' | 'form-submissions';
     where?:
       | {
           [k: string]: unknown;
@@ -2392,16 +2311,7 @@ export interface ActivityWidget {
   data?: {
     excludedCollections?:
       | (
-          | 'folders'
-          | 'pages'
-          | 'posts'
-          | 'media'
-          | 'categories'
-          | 'users'
-          | 'redirects'
-          | 'forms'
-          | 'form-submissions'
-          | 'search'
+          'folders' | 'pages' | 'posts' | 'media' | 'categories' | 'users' | 'redirects' | 'forms' | 'form-submissions'
         )[]
       | null;
   };
