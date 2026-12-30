@@ -615,15 +615,6 @@ export interface Category {
   id: number;
   title: string;
   slug: string;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   _branch: string;
   _branchDocID?: (number | null) | Category;
   createdBy?: {
@@ -1702,15 +1693,6 @@ export interface MediaSelect<T extends boolean = true> {
 export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
-  parent?: T;
-  breadcrumbs?:
-    | T
-    | {
-        doc?: T;
-        url?: T;
-        label?: T;
-        id?: T;
-      };
   _branch?: T;
   _branchDocID?: T;
   createdBy?: T;
