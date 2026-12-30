@@ -1,7 +1,6 @@
 import type { Post, ArchiveBlock as ArchiveBlockProps } from '@/payload-types'
 
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import { getFrontendContext } from '@/utilities/getFrontendContext'
 import React from 'react'
 import RichText from '@/components/RichText'
 
@@ -19,7 +18,7 @@ export const ArchiveBlock: React.FC<
   let posts: Post[] = []
 
   if (populateBy === 'collection') {
-    const payload = await getPayload({ config: configPromise })
+    const { payload, options } = await getFrontendContext()
 
     const flattenedCategories = categories?.map((category) => {
       if (typeof category === 'object') return category.id
@@ -30,7 +29,7 @@ export const ArchiveBlock: React.FC<
       collection: 'posts',
       depth: 1,
       limit,
-      overrideAccess: true,
+      ...options,
       ...(flattenedCategories && flattenedCategories.length > 0
         ? {
             where: {

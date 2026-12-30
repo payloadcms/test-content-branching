@@ -1,8 +1,6 @@
 import type React from 'react'
-import type { Page, Post } from '@/payload-types'
 
-import { getCachedDocument } from '@/utilities/getDocument'
-import { getCachedRedirects } from '@/utilities/getRedirects'
+import { getRedirects } from '@/utilities/getRedirects'
 import { notFound, redirect } from 'next/navigation'
 
 interface Props {
@@ -10,39 +8,19 @@ interface Props {
   url: string
 }
 
-/* This component helps us with SSR based dynamic redirects */
 export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }) => {
-  const redirects = await getCachedRedirects()()
+  const redirects = await getRedirects()
+  const target = redirects.find((item) => item.from === url)?.to
 
-  const redirectItem = redirects.find((redirect) => redirect.from === url)
+  if (target?.url) redirect(target.url)
 
-  if (redirectItem) {
-    if (redirectItem.to?.url) {
-      redirect(redirectItem.to.url)
-    }
-
-    let redirectUrl: string
-
-    if (typeof redirectItem.to?.reference?.value === 'string') {
-      const collection = redirectItem.to?.reference?.relationTo
-      const id = redirectItem.to?.reference?.value
-
-      const document = (await getCachedDocument(collection, id)()) as Page | Post
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        document?.slug
-      }`
-    } else {
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        typeof redirectItem.to?.reference?.value === 'object'
-          ? redirectItem.to?.reference?.value?.slug
-          : ''
-      }`
-    }
-
-    if (redirectUrl) redirect(redirectUrl)
+  // Use only the reference populated with the current branch and read access.
+  const reference = target?.reference
+  if (typeof reference?.value === 'object' && reference.value?.slug) {
+    const prefix = reference.relationTo === 'pages' ? '' : '/posts'
+    redirect(`${prefix}/${reference.value.slug}`)
   }
 
-  if (disableNotFound) return null
-
-  notFound()
+  if (!disableNotFound) notFound()
+  return null
 }
