@@ -23,9 +23,6 @@ importers:
       '@payloadcms/plugin-form-builder':
         specifier: 4.0.0-internal.206e815
         version: 4.0.0-internal.206e815(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
-      '@payloadcms/plugin-nested-docs':
-        specifier: 4.0.0-internal.206e815
-        version: 4.0.0-internal.206e815(payload@4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3))
       '@payloadcms/plugin-redirects':
         specifier: 4.0.0-internal.206e815
         version: 4.0.0-internal.206e815(payload@4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3))
@@ -1906,11 +1903,6 @@ packages:
       payload: 4.0.0-internal.206e815
       react: ^19.3.1
       react-dom: ^19.3.1
-
-  '@payloadcms/plugin-nested-docs@4.0.0-internal.206e815':
-    resolution: {integrity: sha512-DJnTt5WaEVLo6KoaMaSCi8jKWL8DMqCqMdc9crBVZebL6dkO2EozSu66LIWKWjX1y/F5YL/Jcohyc2XliiBDnA==}
-    peerDependencies:
-      payload: 4.0.0-internal.206e815
 
   '@payloadcms/plugin-redirects@4.0.0-internal.206e815':
     resolution: {integrity: sha512-SBmqf4Hyz9PsQh9DWA1g++4kwTkd8Dn+FlD7cpfSYxQxkotxyeudgUlld3tnz7Sc7Z3DegJyCbBvj5mHaLhdwg==}
@@ -6898,10 +6890,6 @@ snapshots:
       - monaco-editor
       - supports-color
       - typescript
-
-  '@payloadcms/plugin-nested-docs@4.0.0-internal.206e815(payload@4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3))':
-    dependencies:
-      payload: 4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3)
 
   '@payloadcms/plugin-redirects@4.0.0-internal.206e815(payload@4.0.0-internal.206e815(graphql@16.14.2)(typescript@6.0.3))':
     dependencies:
