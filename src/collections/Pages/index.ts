@@ -22,6 +22,7 @@ import {
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
+  generateFrontendURL: ({ doc }) => (doc.slug ? `/${doc.slug}` : null),
   access: {
     create: authenticated,
     delete: authenticated,
@@ -103,10 +104,6 @@ export const Pages: CollectionConfig = {
 
             MetaDescriptionField({}),
             PreviewField({
-              // if the `generateUrl` function is configured
-              hasGenerateFn: true,
-
-              // field paths to match the target field for data
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',
             }),
