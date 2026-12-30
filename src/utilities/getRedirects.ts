@@ -1,27 +1,21 @@
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
 import { unstable_cache } from 'next/cache'
+import { getFrontendContext } from './getFrontendContext'
 
-export async function getRedirects(depth = 1) {
-  const payload = await getPayload({ config: configPromise })
+export async function getRedirects() {
+  const { payload, options } = await getFrontendContext()
+  const read = async () => {
+    const { docs } = await payload.find({
+      collection: 'redirects',
+      depth: 1,
+      limit: 0,
+      pagination: false,
+      ...options,
+    })
 
-  const { docs: redirects } = await payload.find({
-    collection: 'redirects',
-    depth,
-    limit: 0,
-    pagination: false,
-    overrideAccess: true,
-  })
+    return docs
+  }
 
-  return redirects
+  if (options.draft) return read()
+
+  return unstable_cache(read, ['redirects'], { tags: ['redirects'] })()
 }
-
-/**
- * Returns a unstable_cache function mapped with the cache tag for 'redirects'.
- *
- * Cache all redirects together to avoid multiple fetches.
- */
-export const getCachedRedirects = () =>
-  unstable_cache(async () => getRedirects(), ['redirects'], {
-    tags: ['redirects'],
-  })

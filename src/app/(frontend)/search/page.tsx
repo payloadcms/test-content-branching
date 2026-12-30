@@ -1,8 +1,7 @@
 import type { Metadata } from 'next/types'
 
 import { CollectionArchive } from '@/components/CollectionArchive'
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import { getFrontendContext } from '@/utilities/getFrontendContext'
 import React from 'react'
 import { Search } from '@/search/Component'
 import PageClient from './page.client'
@@ -14,7 +13,7 @@ type Args = {
 }
 export default async function Page({ searchParams: searchParamsPromise }: Args) {
   const { q: query } = await searchParamsPromise
-  const payload = await getPayload({ config: configPromise })
+  const { payload, options } = await getFrontendContext()
 
   const posts = await payload.find({
     collection: 'posts',
@@ -27,7 +26,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
       meta: true,
     },
     // pagination: false reduces overhead if you don't need totalDocs
-    overrideAccess: false,
+    ...options,
     pagination: false,
     ...(query
       ? {

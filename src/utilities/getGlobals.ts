@@ -1,27 +1,13 @@
 import type { Config } from '@/payload-types'
 
-import configPromise from '@payload-config'
-import { type DataFromGlobalSlug, getPayload } from 'payload'
 import { unstable_cache } from 'next/cache'
+import { getFrontendContext } from './getFrontendContext'
 
-type Global = keyof Config['globals']
+export async function getGlobal<T extends keyof Config['globals']>(slug: T, depth = 0) {
+  const { payload, options } = await getFrontendContext()
+  const read = () => payload.findGlobal({ slug, depth, ...options })
 
-async function getGlobal<T extends Global>(slug: T, depth = 0): Promise<DataFromGlobalSlug<T>> {
-  const payload = await getPayload({ config: configPromise })
+  if (options.draft) return read()
 
-  const global = await payload.findGlobal({
-    slug,
-    depth,
-    overrideAccess: true,
-  })
-
-  return global
+  return unstable_cache(read, [slug, String(depth)], { tags: [`global_${slug}`] })()
 }
-
-/**
- * Returns a unstable_cache function mapped with the cache tag for the slug
- */
-export const getCachedGlobal = <T extends Global>(slug: T, depth = 0) =>
-  unstable_cache(async () => getGlobal<T>(slug, depth), [slug], {
-    tags: [`global_${slug}`],
-  })
