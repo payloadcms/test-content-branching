@@ -17,12 +17,18 @@ const collections: CollectionSlug[] = [
   'posts',
   'forms',
   'form-submissions',
-  'search',
 ]
 
 const globals = ['header', 'footer'] as const satisfies GlobalSlug[]
 
-const categories = ['Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
+const categories = [
+  { en: 'Technology', fr: 'Technologie', de: 'Technologie' },
+  { en: 'News', fr: 'Actualités', de: 'Nachrichten' },
+  { en: 'Finance', fr: 'Finance', de: 'Finanzen' },
+  { en: 'Design', fr: 'Design', de: 'Design' },
+  { en: 'Software', fr: 'Logiciels', de: 'Software' },
+  { en: 'Engineering', fr: 'Ingénierie', de: 'Ingenieurwesen' },
+]
 
 // Next.js revalidation errors are normal when seeding the database without a server running
 // i.e. running `yarn seed` locally instead of using the admin UI within an active app
@@ -134,17 +140,28 @@ export const seed = async ({
       file: hero1Buffer,
       overrideAccess: true,
     }),
-    categories.map((category) =>
-      payload.create({
+    ...categories.map(async (titles) => {
+      const category = await payload.create({
         collection: 'categories',
         data: {
           _branch: 'main',
-          title: category,
-          slug: category,
+          title: titles.en,
+          slug: titles.en,
         },
         overrideAccess: true,
-      }),
-    ),
+      })
+
+      // Branch merges validate the required category title in every locale.
+      for (const locale of ['fr', 'de'] as const) {
+        await payload.update({
+          collection: 'categories',
+          id: category.id,
+          locale,
+          data: { title: titles[locale] },
+          overrideAccess: true,
+        })
+      }
+    }),
   ])
 
   payload.logger.info(`— Seeding posts...`)

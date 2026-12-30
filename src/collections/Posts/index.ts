@@ -117,6 +117,8 @@ export const Posts: CollectionConfig = {
                 position: 'sidebar',
               },
               filterOptions: ({ id }) => {
+                if (id == null) return true
+
                 return {
                   id: {
                     not_in: [id],
